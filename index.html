@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One by Two</title>
+<meta name="description" content="One by Two: two giant pads. An iPhone instrument that's actually fun to play.">
+<style>
+  :root {
+    --paper: #f3ead9;
+    --card: #f7f0e2;
+    --ink: #1f1b16;
+    --muted: #6b6256;
+    --orange: #c8532a;
+    --teal: #2f7f7a;
+    --grid: rgba(120, 95, 60, 0.16);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font: 15px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    min-height: 100vh;
+    padding: 28px 16px 48px;
+  }
+  .card {
+    max-width: 420px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    padding: 22px 22px 18px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  .eyebrow a { color: inherit; }
+  h1 {
+    font: 700 38px/1.05 Georgia, "Times New Roman", serif;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  h1 span { color: var(--orange); }
+  .tagline { margin: 0 0 18px; }
+  .pads {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0 0 8px;
+  }
+  .pad {
+    aspect-ratio: 3 / 4;
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    background: var(--orange);
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+    transition: transform 60ms ease, box-shadow 60ms ease, filter 60ms ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .pad.right { background: var(--teal); }
+  .pad.hit {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--ink);
+    filter: brightness(1.15);
+  }
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin: 0 0 18px;
+  }
+  p { margin: 0 0 12px; }
+  .stamp {
+    display: inline-block;
+    border: 2px solid var(--orange);
+    color: var(--orange);
+    padding: 4px 10px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    margin: 6px 0 16px;
+  }
+  hr {
+    border: 0;
+    border-top: 1.5px dashed var(--muted);
+    margin: 14px 0;
+  }
+  h2 {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+  }
+  a { color: var(--ink); }
+  footer {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">An app by <a href="https://goodcomputerprograms.com">Good Computer Programs</a></p>
+    <h1>One <span>by</span> Two</h1>
+    <p class="tagline">Two giant pads. An iPhone instrument that's actually fun to play.</p>
+
+    <div class="pads" aria-label="Two pads you can tap">
+      <div class="pad left" data-pad="kick" role="button" aria-label="Left pad"></div>
+      <div class="pad right" data-pad="snare" role="button" aria-label="Right pad"></div>
+    </div>
+    <p class="hint">Go ahead, tap them.</p>
+
+    <p>Most phone instruments are rows of tiny buttons. One by Two fills the screen with two big pads, like drumming your fingers on a desk, for drums, bass, chords and leads.</p>
+    <p>It isn't for everybody. If it's for you, it's really for you.</p>
+
+    <span class="stamp">Coming to the App Store</span>
+
+    <hr>
+    <h2>Support</h2>
+    <p><a href="mailto:hello@goodcomputerprograms.com">hello@goodcomputerprograms.com</a></p>
+
+    <footer>
+      <a href="https://goodcomputerprograms.com/privacy.html">Privacy</a>
+      &nbsp;·&nbsp; © 2026 Good Computer Programs LLC
+    </footer>
+  </main>
+
+<script>
+  (function () {
+    var ctx = null;
+    function audio() {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+      }
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }
+    function kick(a) {
+      var t = a.currentTime;
+      var o = a.createOscillator();
+      var g = a.createGain();
+      o.frequency.setValueAtTime(150, t);
+      o.frequency.exponentialRampToValueAtTime(45, t + 0.25);
+      g.gain.setValueAtTime(0.9, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+      o.connect(g).connect(a.destination);
+      o.start(t);
+      o.stop(t + 0.36);
+    }
+    function snare(a) {
+      var t = a.currentTime;
+      var len = Math.floor(a.sampleRate * 0.2);
+      var buf = a.createBuffer(1, len, a.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      var n = a.createBufferSource();
+      n.buffer = buf;
+      var hp = a.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.value = 1200;
+      var g = a.createGain();
+      g.gain.setValueAtTime(0.5, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      n.connect(hp).connect(g).connect(a.destination);
+      n.start(t);
+      var o = a.createOscillator();
+      var og = a.createGain();
+      o.frequency.value = 190;
+      og.gain.setValueAtTime(0.35, t);
+      og.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+      o.connect(og).connect(a.destination);
+      o.start(t);
+      o.stop(t + 0.11);
+    }
+    document.querySelectorAll(".pad").forEach(function (pad) {
+      pad.addEventListener("pointerdown", function (e) {
+        e.preventDefault();
+        var a = audio();
+        if (a) (pad.dataset.pad === "kick" ? kick : snare)(a);
+        pad.classList.add("hit");
+        setTimeout(function () { pad.classList.remove("hit"); }, 90);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
